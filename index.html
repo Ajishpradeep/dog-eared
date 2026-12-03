@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e7">
+  <meta name="description" content="Books you can borrow from Ajish.">
+  <title>Dog-Eared · Ajish’s shelf</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="books.js"></script>
+  <script defer src="page-curl.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="identity" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Dog-Eared</a>
+    <button class="outline share" id="share" type="button"><span class="link-icon" aria-hidden="true"></span>Share shelf</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="visually-hidden">Dog-Eared</h1>
+      <figure class="hero-text">
+        <blockquote>
+          <p>“Don’t mind the folds.<br>Those are just the parts<br><em>that broke my heart a little.</em>”</p>
+        </blockquote>
+        <figcaption>Katerina Nikolova</figcaption>
+      </figure>
+      <div class="hero-art">
+        <span class="book-orbit" aria-hidden="true"></span>
+        <button type="button" class="hero-book" id="shelf-card" aria-label="Open the book on the shelf" aria-pressed="false">
+          <span class="hardback" aria-hidden="true">
+            <span class="book-leaf">
+              <span class="dog-ear"></span>
+              <i>I could spoil the ending, you know.</i>
+              <span class="book-signature">— Ajish</span>
+            </span>
+            <span class="book-board">
+              <span class="board-front">
+                <img src="hero-wordmark.svg" width="184" height="144" alt="" fetchpriority="high">
+              </span>
+              <span class="board-inside"><span class="endpaper-pocket"></span></span>
+            </span>
+            <span class="ribbon"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <h2 id="collection-title">On the shelf</h2>
+        <button class="outline surprise" id="surprise" type="button"><span aria-hidden="true">✦</span> Surprise me</button>
+      </div>
+      <div class="controls">
+        <div class="filters" id="filters" role="group" aria-label="Filter by genre"></div>
+        <label class="search"><span class="magnifier" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="Find a book…" aria-label="Find a book"></label>
+      </div>
+      <div id="books" class="books" aria-label="Available books"></div>
+      <div class="empty" id="empty" hidden>
+        <h3>No books match your search</h3>
+        <button class="outline" id="reset" type="button">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button type="button" id="close" class="close" aria-label="Close book details">×</button>
+    <div id="page-stack" class="page-stack">
+      <div id="book-spread" class="book-spread">
+        <div class="detail-art" data-page-cover></div>
+        <div class="detail-info">
+          <h2 id="detail-title" data-page-title></h2>
+          <p class="detail-author" data-page-author></p>
+          <p class="detail-translator" data-page-translator hidden></p>
+          <p class="description" data-page-description></p>
+          <dl class="book-facts" data-page-facts></dl>
+          <button type="button" class="borrow-button" id="borrow">Borrow this book</button>
+        </div>
+      </div>
+      <canvas id="page-roll" aria-hidden="true" hidden></canvas>
+    </div>
+    <nav class="page-controls" id="page-controls" aria-label="Browse books">
+      <button type="button" id="previous" class="page-button" aria-label="Previous book">Previous</button>
+      <span id="page-number" aria-live="polite"></span>
+      <button type="button" id="next" class="page-button" aria-label="Next book">Next</button>
+    </nav>
+  </dialog>
+
+  <dialog id="library-card" aria-labelledby="card-title">
+    <div class="checkout-stage">
+      <section class="checkout-card">
+        <button type="button" id="close-card" class="close" aria-label="Close library card">×</button>
+        <h2 id="card-title">Library card</h2>
+        <div class="card-entry">
+          <div class="card-book">
+            <strong id="card-book-title"><span id="card-title-text"></span></strong>
+            <span id="card-book-author"></span>
+          </div>
+          <div id="copy-seal" class="copy-seal" role="status" hidden>
+            <span>You know who</span><span>to send it to.</span>
+          </div>
+        </div>
+        <button type="button" class="borrow-button" id="copy-message">Copy message</button>
+        <p class="card-fine-print">Requests must be copied word for word. Yes, even that bit.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="wrap">Enable JavaScript to browse the shelf.</p></noscript>
+</body>
+</html>
