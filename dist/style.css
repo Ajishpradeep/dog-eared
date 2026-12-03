@@ -530,9 +530,11 @@ dialog::backdrop { background: #1d211bd0; backdrop-filter: blur(4px); }
   100% { opacity: 1; transform: rotate(-1.8deg); }
 }
 .card-fine-print {
-  margin: 10px 0 0;
-  color: #795040;
-  font: italic .8125rem/1.35 var(--serif);
+  margin: 13px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid #a773576f;
+  color: #755646;
+  font: 400 .875rem/1.4 "Courier New", monospace;
 }
 .checkout-card .close {
   background: #fcf1d6;
